@@ -24,7 +24,7 @@
         </div>
 
         <!-- Botão hambúrguer: apenas estrutura (sem clique ainda) -->
-        <button type="button" class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="menu-principal">
+        <button type="button" id="botao-menu" class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="menu-principal">
             <span></span>
             <span></span>
             <span></span>
@@ -72,7 +72,7 @@
         <section id="cadastro">
             <h2>Cadastrar Nova Atividade de Estudo</h2>
 
-            <form action="#" method="POST">
+            <form id="form-cadastro-atividade" action="#" method="POST">
                 
                 <!-- Agrupamento 1: Dados da Atividade -->
                 <fieldset>
@@ -160,6 +160,35 @@
             <p id="suporte-midia"><small></small></p>
         </section>
 
+        <!-- Seção 3: Gestão dinâmica das atividades -->
+        <section id="resultado">
+            <h2>Atividades Cadastradas</h2>
+
+            <div class="controles-atividades">
+                <p>
+                    <label for="buscar-atividade">Buscar por título:</label>
+                    <input type="search" id="buscar-atividade" autocomplete="off" placeholder="Ex.: revisão">
+                </p>
+
+                <p>
+                    <label for="filtrar-prioridade">Filtrar por prioridade:</label>
+                    <select id="filtrar-prioridade">
+                        <option value="todas">Todas</option>
+                        <option value="baixa">Baixa</option>
+                        <option value="media">Média</option>
+                        <option value="alta">Alta</option>
+                    </select>
+                </p>
+
+                <button type="button" id="alternar-concluidas" class="botao botao-secundario" aria-pressed="false">
+                    Ocultar concluídas
+                </button>
+            </div>
+
+            <ul id="lista-atividades" aria-label="Lista de atividades de estudo"></ul>
+            <p id="resumo-atividades" class="resumo-atividades" aria-live="polite"></p>
+        </section>
+
     </main>
 
     <!-- Rodapé -->
@@ -170,5 +199,7 @@
     <script src="assets/js/main.js"></script>
     <!-- Aula 09: lógica em JavaScript (relatório de atividades, veja o Console) -->
     <script src="assets/js/logica.js" defer></script>
+    <!-- Aula 11/12: funções, DOM e eventos da gestão de atividades -->
+    <script src="assets/js/script.js" defer></script>
 </body>
 </html>
