@@ -382,10 +382,115 @@ footer {
         flex-wrap: wrap;
         gap: 0.5rem;
     }
+
+    .controles-atividades { grid-template-columns: 1fr; }
+    .controles-atividades .botao-secundario { width: 100%; }
+    .item-atividade { grid-template-columns: 1fr; }
+
+    .item-atividade h3,
+    .item-atividade p,
+    .rotulo-faixa,
+    .acao-atividade {
+        grid-column: 1;
+    }
+
+    .rotulo-faixa,
+    .acao-atividade,
+    .acao-remover {
+        grid-row: auto;
+        justify-self: start;
+    }
+
+    #menu-principal { display: none; width: 100%; }
+    #menu-principal.aberto { display: flex; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
+}
+
+/* Gestão dinâmica de atividades — Aulas 11 e 12 */
+.controles-atividades {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    gap: 1rem;
+    align-items: end;
+    margin-bottom: 1.25rem;
+}
+
+.controles-atividades p { margin-bottom: 0; }
+
+input[type="search"] {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.botao-secundario { width: auto; min-height: 2.75rem; }
+
+#lista-atividades { list-style: none; }
+
+.item-atividade {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) auto;
+    gap: 0.35rem 0.75rem;
+    margin-bottom: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--text-muted);
+    border-radius: var(--radius);
+    background: var(--bg-main);
+}
+
+.item-atividade h3, .item-atividade p { grid-column: 1; }
+.item-atividade h3 { font-size: 1.05rem; }
+.item-atividade p { color: var(--text-muted); }
+
+.rotulo-faixa {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.acao-atividade {
+    grid-column: 2;
+    width: max-content;
+    justify-self: end;
+    margin-top: 0.25rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.acao-remover { grid-row: 3; color: #991b1b; }
+.faixa-urgente { border-left-color: #dc2626; }
+.faixa-urgente .rotulo-faixa { background: #fee2e2; color: #991b1b; }
+.faixa-esta-semana { border-left-color: #d97706; }
+.faixa-esta-semana .rotulo-faixa { background: #fef3c7; color: #92400e; }
+.faixa-tranquila { border-left-color: #16a34a; }
+.faixa-tranquila .rotulo-faixa { background: #dcfce7; color: #166534; }
+.atividade-concluida { text-decoration: line-through; color: var(--text-muted); }
+
+.resumo-atividades {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
 }
